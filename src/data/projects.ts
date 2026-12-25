@@ -29,6 +29,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "kkaiio",
+    title: "KKAIIO",
+    client: "KKAIIO",
+    year: "2026",
+    services: ["E-commerce", "Web Design", "Development"],
+    summary:
+      "Heard differently, seen differently. A streetwear store for a Cairo label's first drop: a hero that lets the clothes go first, a lookbook you can shop from, and a bag that counts down to free shipping.",
+    // No url yet: the store is still behind a password. Add https://kkaiio.com/ at launch.
+    shots: { desktop: "/work/kkaiio-desktop.jpg", mobile: "/work/kkaiio-mobile.jpg", mobileHeight: 4820 },
+    theme: {
+      bg: "#10120c",
+      glow: ["#aad04d", "#5f7d1c"],
+      ink: "#f1f5e6",
+      wordmarkClass: "font-extrabold uppercase tracking-[-0.05em]",
+    },
+  },
+  {
     slug: "oddestate",
     title: "ODDESTATE",
     client: "ODDESTATE",
