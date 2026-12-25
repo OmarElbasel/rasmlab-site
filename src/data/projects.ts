@@ -36,7 +36,7 @@ export const projects: Project[] = [
     services: ["E-commerce", "Web Design", "Development"],
     summary:
       "Heard differently, seen differently. A streetwear store for a Cairo label's first drop: a hero that lets the clothes go first, a lookbook you can shop from, and a bag that counts down to free shipping.",
-    // No url yet: the store is still behind a password. Add https://kkaiio.com/ at launch.
+    url: "https://kkaiio.com/",
     shots: { desktop: "/work/kkaiio-desktop.jpg", mobile: "/work/kkaiio-mobile.jpg", mobileHeight: 4820 },
     theme: {
       bg: "#10120c",
