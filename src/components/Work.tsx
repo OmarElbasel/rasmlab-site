@@ -5,12 +5,13 @@ import { useRef, type CSSProperties } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { projects, type Project } from "@/data/projects";
 
+const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
 /** Phone screen is 9:19.5; the mobile capture is 600px wide. */
 const PHONE_RATIO = 19.5 / 9;
 
 function Showcase({ p }: { p: Project }) {
   const { theme, shots } = p;
-  const domain = new URL(p.url).hostname.replace(/^www\./, "");
   const scroll = -(1 - (PHONE_RATIO * 600) / shots.mobileHeight) * 100;
 
   return (
@@ -44,7 +45,7 @@ function Showcase({ p }: { p: Project }) {
                 <svg viewBox="0 0 16 16" className="size-[1cqw] fill-current" aria-hidden>
                   <path d="M4 7V5a4 4 0 1 1 8 0v2h1v8H3V7h1Zm2 0h4V5a2 2 0 1 0-4 0v2Z" />
                 </svg>
-                {domain}
+                {p.url ? domainOf(p.url) : p.title}
               </span>
               <span className="w-[3.3cqw]" />
             </div>
@@ -152,15 +153,14 @@ export default function Work() {
       </div>
 
       <div className="space-y-28 md:space-y-40">
-        {projects.map((p, i) => (
+        {projects.map((p, i) => {
+          const Card = p.url ? "a" : "div";
+          const link = p.url
+            ? { href: p.url, target: "_blank", rel: "noreferrer", "data-cursor": "Visit" }
+            : {};
+          return (
           <article key={p.slug} className={`work-card md:w-[78%] ${i % 2 ? "md:ml-auto" : ""}`}>
-            <a
-              href={p.url}
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="Visit"
-              className="group block"
-            >
+            <Card {...link} className="group block">
               <div className="work-frame relative aspect-[16/10] overflow-clip rounded-3xl">
                 <Showcase p={p} />
               </div>
@@ -178,15 +178,18 @@ export default function Work() {
                 </span>
                 <p className="col-span-2 max-w-lg text-paper/70 md:col-span-2">{p.summary}</p>
                 <span className="label col-span-2 inline-flex items-center gap-2 self-end text-paper md:col-span-1 md:justify-self-end">
-                  {new URL(p.url).hostname.replace(/^www\./, "")}
-                  <span className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                    ↗
-                  </span>
+                  {p.url ? domainOf(p.url) : "Launching soon"}
+                  {p.url && (
+                    <span className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                      ↗
+                    </span>
+                  )}
                 </span>
               </div>
-            </a>
+            </Card>
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

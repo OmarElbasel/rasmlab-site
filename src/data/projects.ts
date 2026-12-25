@@ -9,7 +9,8 @@ export type Project = {
   year: string;
   services: string[];
   summary: string;
-  url: string;
+  /** Leave out until the site is public: the card then reads "Launching soon". */
+  url?: string;
   shots: {
     /** 16:10 desktop screenshot, e.g. "/work/project-desktop.jpg". */
     desktop: string;
@@ -27,6 +28,23 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: "oddestate",
+    title: "ODDESTATE",
+    client: "ODDESTATE",
+    year: "2026",
+    services: ["Web Development", "Email"],
+    summary:
+      "Streetwear for the odd ones, made easier to shop. We added an Arabic store that reads right to left, a shop-by-collection homepage, matching sets placed side by side and a Winter 26/27 email campaign.",
+    url: "https://oddestate.com/",
+    shots: { desktop: "/work/oddestate-desktop.jpg", mobile: "/work/oddestate-mobile.jpg", mobileHeight: 6874 },
+    theme: {
+      bg: "#dfe8ec",
+      glow: ["#8fb9ca", "#4d5f68"],
+      ink: "#0e1214",
+      wordmarkClass: "font-bold uppercase tracking-[-0.05em]",
+    },
+  },
   {
     slug: "cielo-denim",
     title: "Cielo Denim",
