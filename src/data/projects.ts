@@ -9,7 +9,7 @@ export type Project = {
   year: string;
   services: string[];
   summary: string;
-  /** Leave out until the site is public: the card then reads "Launching soon". */
+  /** Leave out when there is no live site to visit: the card then has no link. */
   url?: string;
   shots: {
     /** 16:10 desktop screenshot, e.g. "/work/project-desktop.jpg". */
@@ -104,7 +104,6 @@ export const projects: Project[] = [
     services: ["E-commerce", "Web Design", "Development"],
     summary:
       "Premium streetwear, dark and loud. A limited-drop store built around one line: wear your journey. Heavy type, gritty lookbooks and a quick-view flow made for moving fast before the run sells out.",
-    url: "https://www.qdrstudios.com/",
     shots: { desktop: "/work/qdr-desktop.jpg", mobile: "/work/qdr-mobile.jpg", mobileHeight: 7850 },
     theme: {
       bg: "#0e0d0c",

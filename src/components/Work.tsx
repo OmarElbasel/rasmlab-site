@@ -177,14 +177,14 @@ export default function Work() {
                   {p.client} — {p.year}
                 </span>
                 <p className="col-span-2 max-w-lg text-paper/70 md:col-span-2">{p.summary}</p>
-                <span className="label col-span-2 inline-flex items-center gap-2 self-end text-paper md:col-span-1 md:justify-self-end">
-                  {p.url ? domainOf(p.url) : "Launching soon"}
-                  {p.url && (
+                {p.url && (
+                  <span className="label col-span-2 inline-flex items-center gap-2 self-end text-paper md:col-span-1 md:justify-self-end">
+                    {domainOf(p.url)}
                     <span className="transition-transform duration-500 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                       ↗
                     </span>
-                  )}
-                </span>
+                  </span>
+                )}
               </div>
             </Card>
           </article>
