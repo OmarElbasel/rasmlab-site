@@ -86,13 +86,13 @@ export const projects: Project[] = [
     year: "2026",
     services: ["E-commerce", "Web Design", "Development"],
     summary:
-      "A storefront for a casual-wear label. Editorial imagery, drop-based collections and a checkout that rewards Visa and Apple Pay, all in a soft monochrome built to let the product speak.",
+      "A storefront for a casual-wear label. Full-screen winter imagery in navy and gold, a drop you can browse by type, and a checkout that rewards Visa and Apple Pay.",
     url: "https://areacodeeg.com/",
-    shots: { desktop: "/work/areacode-desktop.jpg", mobile: "/work/areacode-mobile.jpg", mobileHeight: 9164 },
+    shots: { desktop: "/work/areacode-winter-desktop.jpg", mobile: "/work/areacode-winter-mobile.jpg", mobileHeight: 7480 },
     theme: {
-      bg: "#efe6df",
-      glow: ["#e9b7b0", "#2f4fd1"],
-      ink: "#1a1716",
+      bg: "#efe9d8",
+      glow: ["#f0dfa0", "#24407f"],
+      ink: "#0a1536",
       wordmarkClass: "serif",
     },
   },
